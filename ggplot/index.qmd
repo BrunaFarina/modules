@@ -180,7 +180,7 @@ Outside of color, there are many other [aspects of the graph](https://ggplot2.ti
 
 ggplot(penguins) +
   aes(x = body_mass, y = flipper_len,
-      color = island, 
+      color = island,
       shape = sex) +
   geom_point() +
   scale_color_brewer(palette = "Set1")
@@ -199,7 +199,7 @@ Urgh, more missing data! It appears that nine of the penguins are missing sex id
 
 ggplot(penguins) +
   aes(x = body_mass, y = flipper_len,
-      color = island, 
+      color = island,
       shape = sex) +
   geom_point() +
   scale_color_brewer(palette = "Set1") +
@@ -219,7 +219,7 @@ And the x/y axes:
 
 ggplot(penguins) +
   aes(x = body_mass, y = flipper_len,
-      color = island, 
+      color = island,
       shape = sex) +
   geom_point() +
   scale_color_brewer(palette = "Set1") +
