@@ -235,12 +235,15 @@ ggplot(penguins) +
 The last basic thing you might want to do with `ggplot2` is modify the style of the visualization. This is extremely customizable, but the first place to start is with a [built-in theme](https://ggplot2.tidyverse.org/reference/ggtheme.html). I personally prefer the classic theme, which looks very similar to base R plots:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: theme_classic
 #| code-line-numbers: "10"
 
 ggplot(penguins) +
-  aes(x = body_mass, y = flipper_len, color = island, shape = sex) +
+  aes(x = body_mass, y = flipper_len,
+      color = island,
+      shape = sex) +
   geom_point() +
   scale_color_brewer(palette = "Set1") +
   scale_shape_discrete(na.translate = FALSE) +
@@ -248,17 +251,21 @@ ggplot(penguins) +
   scale_y_continuous(name = "Flipper Length (millimeters)") +
   theme_classic()
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 Using this built-in theme has changed many visual aspects of the graph, including changing the plot background color, adding axis lines, and removing the internal grid lines. If you look very closely, however, the axis tick labels are still a slight grey. We can use the `theme()` function to further customize the appearance and change this. In this case, we'll make the axis text elements have a black color instead of the default gray.
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: theming
 #| code-line-numbers: "11"
 
 ggplot(penguins) +
-  aes(x = body_mass, y = flipper_len, color = island, shape = sex) +
+  aes(x = body_mass, y = flipper_len,
+      color = island,
+      shape = sex) +
   geom_point() +
   scale_color_brewer(palette = "Set1") +
   scale_shape_discrete(na.translate = FALSE) +
@@ -267,6 +274,7 @@ ggplot(penguins) +
   theme_classic() +
   theme(axis.text = element_text(color = "black"))
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 And there we have it! With just 10 lines we've created what I would say is a publication quality graph! `ggplot` does a lot of the tedious work for us, giving us time to focus on the more important aspects, such as labeling and color. Admittedly, I've spent a LOT of time on these aspects in the past...
