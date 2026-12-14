@@ -66,5 +66,5 @@ If you cannot install software on your machine (e.g. a managed institutional lap
 
 This module is designed to get you up and running with R and RStudio as quickly as possible and includes the following:
 
-- [Getting started with R and RStudio](r-rstudio.qmd): Get to know R and RStudio, and keep your work organised and reproducible with RStudio Projects.
-- [R Basics](r-basics.qmd): Learn the fundamentals of the R language, including objects, data types, functions, importing data, and packages.
+- [Setting up your R workspace](r-rstudio.qmd): Get to know R and RStudio, and keep your work organised and reproducible with RStudio Projects.
+- [R coding basics](r-basics.qmd): Learn the fundamentals of the R language, including objects, data types, functions, importing data, and packages.

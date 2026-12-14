@@ -1,5 +1,5 @@
 ---
-title: "R basics"
+title: "R coding basics"
 description: "Getting to grips with the fundamentals of R"
 author:
   - Lewis A. Jones
@@ -26,6 +26,8 @@ required-packages: false
 
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
+
+*Duration: 2--2.5 hours*
 
 ```{r}
 #| label: setup
@@ -578,7 +580,7 @@ In most cases, you are going to want to use your own dataset and you certainly d
 reefs <- read.csv("reefs.csv")
 ```
 
-`read.csv()` looks for files relative to your **working directory**, so "reefs.csv" must be saved there for this to work. If you are working in an RStudio Project (see [Getting started with R and RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
+`read.csv()` looks for files relative to your **working directory**, so "reefs.csv" must be saved there for this to work. If you are working in an RStudio Project (see [Setting up your R workspace](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
 
 Similarly, we can also save files via R. Here, we pass the object we want to save (`reefs`) and the file name to write to:
 

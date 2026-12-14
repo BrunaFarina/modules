@@ -1,5 +1,5 @@
 ---
-title: "Getting started with R and RStudio"
+title: "Setting up your R workspace"
 description: "What R and RStudio are, and why you should use them"
 author:
   - Lewis A. Jones
@@ -25,6 +25,8 @@ editor:
 
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
+
+*Duration: 30--45 minutes*
 
 ## Let's get started
 
