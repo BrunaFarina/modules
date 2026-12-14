@@ -8,10 +8,10 @@
 
 <meta name="author" content="Lewis A. Jones">
 <meta name="author" content="Erin M. Dillon">
-<meta name="dcterms.date" content="2026-12-11">
+<meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Getting to grips with the fundamentals of R">
 
-<title>R basics</title>
+<title>R coding basics</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -275,7 +275,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../training/modules/R/r-basics.html">R basics</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../training/modules/R/r-basics.html">R coding basics</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -296,13 +296,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../training/modules/R/r-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Getting started with R and RStudio</span></a>
+ <span class="menu-text">Setting up your R workspace</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../training/modules/R/r-basics.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">R basics</span></a>
+ <span class="menu-text">R coding basics</span></a>
   </div>
 </li>
     </ul>
@@ -378,7 +378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">R basics</h1>
+<h1 class="title">R coding basics</h1>
   <div class="quarto-categories">
     <div class="quarto-category">r</div>
   </div>
@@ -404,7 +404,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 11, 2026</p>
+      <p class="date">December 14, 2026</p>
     </div>
   </div>
   
@@ -424,6 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
+<p><em>Duration: 2–2.5 hours</em></p>
 <section id="preamble" class="level2" data-number="1">
 <h2 data-number="1" data-anchor-id="preamble"><span class="header-section-number">1</span> Preamble</h2>
 <p>In this tutorial, we will introduce you to some R basics. We will not be covering everything there is to know about R, but through this tutorial, we will get you up and running as quickly as possible.</p>
@@ -1259,7 +1260,7 @@ $data
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>reefs <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"reefs.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>read.csv()</code> looks for files relative to your <strong>working directory</strong>, so “reefs.csv” must be saved there for this to work. If you are working in an RStudio Project (see <a href="../../../training/modules/R/r-rstudio.html">Getting started with R and RStudio</a>), this is the project folder. You can check your current working directory with <code>getwd()</code>.</p>
+<p><code>read.csv()</code> looks for files relative to your <strong>working directory</strong>, so “reefs.csv” must be saved there for this to work. If you are working in an RStudio Project (see <a href="../../../training/modules/R/r-rstudio.html">Setting up your R workspace</a>), this is the project folder. You can check your current working directory with <code>getwd()</code>.</p>
 <p>Similarly, we can also save files via R. Here, we pass the object we want to save (<code>reefs</code>) and the file name to write to:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(reefs, <span class="st">"reefs_updated.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2496,7 +2497,7 @@ $data
  collate  C.UTF-8
  ctype    C.UTF-8
  tz       UTC
- date     2026-12-11
+ date     2026-12-14
  pandoc   3.7.0.2 @ /usr/bin/pandoc
  quarto   1.11.9 @ /usr/local/bin/quarto
 
@@ -2508,7 +2509,7 @@ $data
    classInt      0.4-11  2025-01-08 [1] RSPM
    cli           3.6.6   2026-04-09 [1] RSPM
  R cpp11         &lt;NA&gt;    &lt;NA&gt;       [?] &lt;NA&gt;
-   curl          8.2.0   2026-11-23 [1] RSPM
+   curl          8.3.0   2026-12-11 [1] RSPM
    DBI           1.4.0   2026-11-30 [1] RSPM
    digest        0.6.39  2025-11-19 [1] RSPM
    dplyr         1.2.1   2026-04-03 [1] RSPM
@@ -3128,8 +3129,8 @@ https://goatcounter.com/help/domains
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../../training/modules/R/r-rstudio.html" class="pagination-link" aria-label="Getting started with R and RStudio">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting started with R and RStudio</span>
+      <a href="../../../training/modules/R/r-rstudio.html" class="pagination-link" aria-label="Setting up your R workspace">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Setting up your R workspace</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
