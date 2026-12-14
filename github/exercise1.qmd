@@ -1338,7 +1338,7 @@ Now use the what you learned above to do the following:
 
 1. Add and commit `list.txt` to `main`.
 
-2. Create a branch called `dev1`.
+2. Create a branch called `dev1` from `main`.
 
 3. On `dev1` change the first line of `list.txt` to `delta` (i.e., replace `alpha`) then commit the change. Make the commit summary mesage be "add delta to list" when you do.
 
