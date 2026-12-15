@@ -69,7 +69,7 @@ For this module, you'll need to install `tidyverse`.
 install.packages("tidyverse")
 ```
 
-Let's load a couple of packages and get started. In the future, you may wish to just load the specific packages within the tidyverse that you plan to use.
+We'll be using the `tidyverse` adnd `palaeoverse` packages today, so let's load those. In the future, you may wish to just load the specific packages within the tidyverse that you plan to use.
 
 ```{r}
 library(tidyverse)
