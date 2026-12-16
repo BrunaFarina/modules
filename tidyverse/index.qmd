@@ -42,7 +42,7 @@ editor:
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
 
-This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data.
+This module introduces you to the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data.
 
 *Duration: 1.5--2 hours*
 
@@ -51,13 +51,13 @@ This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"},
 By the end of this module, you should be able to:
 
 - Recognize and use tidyverse syntax
-- Perform basic data transformations, wrangling, and tidying using packages in the tidyverse
+- Perform basic data transformations, wrangling, tidying, and visualisation using packages in the tidyverse
 
 ## Prerequisites
 
 ### Knowledge
 
-This module assumes some basic R programming knowledge, building from the [*R, RStudio, and Project Management module*](https://palaeoverse.org/training/modules/){target="_blank"}. You should be comfortable importing datasets, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.
+This module assumes some basic R programming knowledge, building from the [*R, RStudio, and Project Management module*](https://palaeoverse.org/training/modules/){target="_blank"}. You should be comfortable importing datasets, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. We will perform similar operations here using the tidyverse.
 
 ### Installation
 
@@ -78,9 +78,10 @@ library(palaeoverse)
 
 ## Module structure
 
-The module is structured into the following sections.
-- x
-- x
-- x
-- x
-- x
+This module includes the following sections:
+
+- [Introduction to tidyverse packages, data structures, and grammar](01_intro_tidyverse.qmd)
+- [Wrangling data with `dplyr`](02_dplyr.qmd)
+- [Reshaping and tidying data with `tidyr`](03_tidyr.qmd)
+- [Working with strings and factors](04_strings_factors.qmd)
+- [Teaser: Visualising data with `ggplot2`](05_ggplot2_teaser.qmd)

@@ -74,9 +74,19 @@ head(reefs_working[,7:9])
 
 ```
 
-You can alternatively use `unite()` to paste together two columns.
+You can alternatively use `unite()` (in the `tidyr` package) to paste together two columns.
 
-You can use `mutate()` in conjunction with `case_when()` to add a column based on existing observations. For example, we'll add a column that assigns each system to its corresponding era, based on our knowledge of the [geological time scale](https://rock.geosociety.org/net/documents/gsa/timescale/timescl.pdf){target="_blank"}.
+```{r}
+#| label: unite
+#|  eval: false
+
+reefs_working <- reefs |> 
+  unite("biota_combined", biota_main, biota_sec, sep = "-", remove = FALSE) |> 
+  relocate(biota_combined, .after = biota_sec)
+```
+
+
+You can use `mutate()` in conjunction with `case_when()` to add a column based on existing observations. This function will evaluate each case sequentially and determine the corresponding output. For example, we'll add a column that assigns each system to its corresponding era, based on our knowledge of the [geological time scale](https://rock.geosociety.org/net/documents/gsa/timescale/timescl.pdf){target="_blank"}.
 
 ```{r}
 #| label: mutate-casewhen
@@ -105,13 +115,59 @@ reefs_working <- reefs_working |>
   )
 ```
 
-One final trick using `mutate()`. You can use it in conjunction with `ifelse()` to introduce boolean logic. Here, we'll create a new variable that flags the coral reefs, which we'll define here as a reef with coral as the main biota.
+You'll notice we have `system ==` repeated many times on the left-hand side of the formula! This is a bit tedious to write, no? Instead, we could use a related function called `recode_values()` to make our code a bit more elegant. Here, the function matches values on the left-hand side of the formula with `system` to determine the output for `era`, like a lookup table.
+
+```{r}
+#| label: recode-values
+
+reefs_working <- reefs_working |> 
+  mutate(
+    era = system |> 
+      recode_values(
+        "Paleogene" ~ "Cenozoic",
+        "Neogene" ~ "Cenozoic",
+        "Quaternary" ~ "Cenozoic",
+        "Triassic" ~ "Mesozoic",
+        "Jurassic" ~ "Mesozoic",
+        "Cretaceous" ~ "Mesozoic",
+        "Cambrian" ~ "Paleozoic",
+        "Ordovician" ~ "Paleozoic",
+        "Silurian" ~ "Paleozoic",
+        "Silurian-Devonian" ~ "Paleozoic",
+        "Devonian" ~ "Paleozoic",
+        "Carboniferous" ~ "Paleozoic",
+        "Carboniferous-Permian" ~ "Paleozoic",
+        "Permian" ~ "Paleozoic",
+        "Proterozoic" ~ "PreCambrian",
+        "Cryogenian" ~ "PreCambrian",
+        "Ediacaran" ~ "PreCambrian",
+        default = "UNKNOWN" # if you want a default value
+      )
+  )
+```
+
+If you need to replace a couple of values, `replace_when()` or `replace_values()` will come in handy. `replace_when()` is useful for replacing values based on certain logical conditions, whereas `replace_values()` is useful for replacing values by matching against a set of other values. Let's say we want to replace just the hyphenated system names and assign them to the earlier period.
+
+```{r}
+#| label: replace_values
+
+reefs_working <- reefs_working |> 
+  mutate(
+    system_condensed = system |> 
+      replace_values(
+        "Silurian-Devonian" ~ "Silurian",
+        "Carboniferous-Permian" ~ "Carboniferous"
+      )
+  )
+```
+
+One final trick using `mutate()`. You can use it in conjunction with `if_else()` to introduce boolean logic. Here, we'll create a new variable that flags the coral reefs, which we'll define here as a reef with coral as the main biota.
 
 ```{r}
 #| label: mutate-ifelse
 
 reefs_working <- reefs_working |> 
-  mutate(coral_reef = ifelse(biota_main == "Corals", "yes", "no")) |> 
+  mutate(coral_reef = if_else(biota_main == "Corals", "yes", "no")) |> 
   relocate(coral_reef, .after=biota_combined)
 ```
 
@@ -125,7 +181,7 @@ reefs_working <- reefs_working |>
   rename(reef_name = name)
 ```
 
-`arrange()` orders the dataset by a specific variable. For instance, let's make a new version of the dataset ordered by publication year. To flip the order, use `arrange(desc(year))`.
+`arrange()` orders the dataset by a specific variable, or by multiple variables. For instance, let's make a new version of the dataset ordered by publication year. To flip the order, use `arrange(desc(year))`.
 
 ```{r}
 #| label: arrange
@@ -166,6 +222,17 @@ reefs_working |>
   filter(biota_main=="Corals" | biota_sec=="Corals") |>  
   filter(system %in% c("Cretaceous","Paleogene")) |> 
   as_tibble()
+```
+
+`filter_out()` does the opposite. It drops rows according to the specified conditions. Note that both `filter()` and `filter_out()` treat `NA` like `FALSE`.
+
+```{r}
+#| label: filter-out
+
+# dropping all reefs with rudists
+reefs_working |>
+  filter_out(biota_main =="Rudists" | biota_sec == "Rudists") |> 
+  as_tibble() # view as tibble
 ```
 
 `pull()` extracts a single variable from a data frame and saves it as a vector. For example, let's extract the column of reef names.
