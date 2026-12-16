@@ -158,7 +158,6 @@ reefs_working <- reefs |>
   relocate(biota_combined, .after = biota_sec)
 ```
 
-
 You can use `mutate()` in conjunction with `case_when()` to add a column based on existing observations. This function will evaluate each case sequentially and determine the corresponding output. For example, we'll add a column that assigns each system to its corresponding era, based on our knowledge of the [geological time scale](https://rock.geosociety.org/net/documents/gsa/timescale/timescl.pdf){target="_blank"}.
 
 ```{r}
