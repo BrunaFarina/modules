@@ -150,7 +150,6 @@ head(reefs_working[,7:9])
 You can alternatively use `unite()` (in the `tidyr` package) to paste together two columns.
 
 ```{r}
-#| label: unite
 #|  eval: false
 
 reefs_working <- reefs |> 
