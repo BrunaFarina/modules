@@ -96,7 +96,7 @@ The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){
 
 The tidyverse packages share grammar and data structures. Let's take a look at two key elements that you will frequently encounter: pipes and tibbles.
 
-**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the [*Piping module*](https://palaeoverse.org/training/modules/){target="_blank"} to learn more.
+**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suit here. See the [*Piping module*](https://palaeoverse.org/training/modules/){target="_blank"} to learn more.
 
 `|>` passes the output from the left-hand side of the code to the next call.
 
@@ -446,7 +446,7 @@ penguins_summary
 
 [`tidyr`](https://tidyr.tidyverse.org/){target="_blank"} is useful for tidying data.
 
-But first...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (i.e., merged using a key).
+But first...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are often represented in long format, but not restricted to it. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (i.e., merged using a key).
 
 Tidying involves structuring datasets in a consistent way to facilitate visualisation and analysis. This makes the data easier to work with, especially using packages in the tidyverse.
 
@@ -509,7 +509,7 @@ reefs_biota_summary |> complete(nesting(era,system),biota_main,fill = list(n = 0
 
 ### Handling missing values
 
-Finally, you can deal with missing values using `drop_na()`, `replace_na()`, or `fill()`.
+Finally, you can deal with missing values using `drop_na()`, `replace_na()`, or `fill()`. `drop_na()` removes rows containing missing values (NA); `replace_na()` replaces missing values with specified ones; finally, `fill()` propagates existing values, usually from other rows, into missig cells.
 
 ```{r}
 #| label: missing-values
