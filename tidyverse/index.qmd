@@ -57,7 +57,7 @@ By the end of this module, you should be able to:
 
 ### Knowledge
 
-This module assumes some basic R programming knowledge, building from the *R, RStudio, and Project Management* module. You should be comfortable importing datasets, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.
+This module assumes some basic R programming knowledge, building from the [*R, RStudio, and Project Management module*](https://palaeoverse.org/training/modules/){target="_blank"}. You should be comfortable importing datasets, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.
 
 ### Installation
 

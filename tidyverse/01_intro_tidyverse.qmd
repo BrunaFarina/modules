@@ -1,6 +1,6 @@
 ---
-title: "Intro to the tidyverse"
-description: "tidyverse structures and grammar"
+title: "What is the tidyverse?"
+description: "Introducing tidyverse packages, data structures, and grammar"
 author:
   - Erin M. Dillon
   - Bruna Farina
@@ -62,7 +62,7 @@ The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){
 
 The tidyverse packages share grammar and data structures. Let's take a look at two key elements: pipes and tibbles.
 
-**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the *Piping* module to learn more.
+**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the [*Piping module*](https://palaeoverse.org/training/modules/){target="_blank"} to learn more.
 
 `|>` passes the output from the left-hand side of the code to the next call.
 

@@ -1,6 +1,6 @@
 ---
-title: "Intro to the tidyverse"
-description: "Exploring, wrangling, and visualising data using the tidyverse"
+title: "Wrangling data with `dplyr`"
+description: ""
 author:
   - Erin M. Dillon
   - Bruna Farina
